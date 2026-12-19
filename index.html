@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeployProof — deployment evidence & readiness desk</title>
+<meta name="description" content="Weighted readiness score, synthetic probes, curl smoke script, secrets scan, rollback plan and evidence pack for solo hackathon builders. Final CodeStorm deploy must be on Serverpod Cloud.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div><h1>⚡ DeployProof</h1><p>Deployment evidence &amp; readiness desk for solo hackathon builders</p></div>
+<div class="head-r"><span class="badge" id="honest-badge">Honest scope: probes are SYNTHETIC simulations · Vercel = prep mirror only · final CodeStorm deploy must be on Serverpod Cloud</span>
+<div class="count" id="countdown">—</div></div></header>
+<main>
+<section class="card hero"><div class="ring" id="ring"><span id="score">0</span><small>/100 · <b id="grade">F</b></small></div>
+<div><h2 id="verdict">NOT READY — blockers open</h2><p id="blockers" class="muted"></p>
+<div class="grid2">
+<label>Project name<input id="project" value="DeployProof"></label>
+<label>Live URL<input id="url" placeholder="https://your-app.example" value="https://deployproof-codestorm.vercel.app"></label>
+<label>Repo URL<input id="repo" placeholder="https://github.com/you/repo"></label>
+<label>Demo URL<input id="demo" placeholder="https://youtu.be/…"></label></div>
+<p class="err" id="urlerr"></p>
+<button id="preset">Load example: nearly-ready submission</button> <button id="clear" class="ghost">Clear checklist</button>
+</div></section>
+
+<section class="card"><h2>1 · Weighted readiness checklist</h2><p class="muted">Blockers gate the verdict no matter the score. Tick only what you have actually verified.</p><div id="checklist"></div></section>
+
+<section class="card"><h2>2 · Synthetic probes <span class="chip">SYNTHETIC — not live evidence</span></h2>
+<p class="muted">Deterministic simulation seeded by your URL, to rehearse what to check. It never contacts your server and must never be quoted as uptime/latency.</p>
+<button id="probe">Run synthetic probes</button><div id="probes" class="mono"></div></section>
+
+<section class="card"><h2>3 · Real smoke-test script (you run it)</h2>
+<label>Extra paths (comma separated)<input id="paths" placeholder="/api/health, /status"></label>
+<button id="gen-smoke">Generate curl script</button> <button id="copy-smoke" class="ghost">Copy</button>
+<pre id="smoke" class="mono"></pre></section>
+
+<section class="card"><h2>4 · Secrets scan (local, redacted)</h2>
+<p class="muted">Paste config/env text — scanning happens in your browser, findings are redacted, nothing is sent anywhere. Don't paste real secrets into any website you don't control; prefer names-only lists.</p>
+<textarea id="secret-input" rows="4" placeholder="PORT=3000&#10;NODE_ENV=production"></textarea>
+<button id="scan">Scan locally</button><div id="scan-out" class="mono"></div></section>
+
+<section class="card"><h2>5 · Incident / rollback plan builder</h2>
+<div class="grid2"><label>Platform<select id="rb-platform"><option>Serverpod Cloud</option><option>Vercel (prep mirror)</option><option>Other</option></select></label>
+<label>Trigger<input id="rb-trigger" value="health check failing after deploy"></label></div>
+<button id="gen-rb">Build rollback plan</button><pre id="rollback" class="mono"></pre></section>
+
+<section class="card accent"><h2>6 · Serverpod migration checklist — mandatory final deploy</h2>
+<p class="muted">CodeStorm submissions not deployed on Serverpod Cloud are not accepted. This Vercel page is a disclosed prep mirror only.</p>
+<ol id="serverpod-steps"></ol></section>
+
+<section class="card"><h2>7 · Evidence pack export</h2>
+<button id="export">Generate evidence pack (Markdown)</button> <button id="download" class="ghost">Download .md</button> <button id="copy-pack" class="ghost">Copy</button>
+<textarea id="pack" rows="14" class="mono" placeholder="Your evidence pack appears here — paste it into your submission notes / README."></textarea></section>
+</main>
+<footer>DeployProof · Built for CodeStorm IGDTUW × Serverpod · Deadline 20 Jan 2027, 23:59 IST · Synthetic probes are simulations; real evidence is your own curl output.</footer>
+<script type="module" src="app.js"></script></body></html>

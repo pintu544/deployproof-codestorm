@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0f0c;color:#e8f0e9}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 5vw;border-bottom:1px solid #223}
+h1{margin:0;font-size:34px}header p{color:#9db3a2;margin:4px 0}.badge{display:inline-block;background:#2a2103;color:#ffd75e;border:1px solid #8a6d1a;padding:8px 10px;border-radius:8px;max-width:620px;font-size:13px}
+.count{font-family:ui-monospace,monospace;color:#b6ff5e;margin-top:8px;text-align:right}
+main{max-width:1080px;margin:auto;padding:20px 16px 40px;display:grid;gap:16px}
+.card{background:#121a13;border:1px solid #26382a;border-radius:14px;padding:18px}.card.accent{border-color:#4d7a1f}
+.hero{display:flex;gap:22px;flex-wrap:wrap}.ring{width:150px;height:150px;border-radius:50%;display:grid;place-content:center;text-align:center;background:conic-gradient(#b6ff5e calc(var(--p,0)*1%),#243126 0);position:relative;flex:none}
+.ring:before{content:"";position:absolute;inset:12px;background:#121a13;border-radius:50%}.ring>*{position:relative}
+#score{font-size:44px;font-weight:800}.muted{color:#9db3a2}.err{color:#ff8a8a;min-height:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.grid2{grid-template-columns:1fr}.count{text-align:left}}
+label{display:grid;gap:5px;font-size:13px;color:#c7d8ca}input,textarea,select{background:#0b0f0c;color:#e8f0e9;border:1px solid #33473a;border-radius:8px;padding:10px;width:100%}
+button{background:#b6ff5e;color:#10200a;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;margin:8px 4px 8px 0}
+button.ghost{background:transparent;color:#b6ff5e;border:1px solid #4d7a1f}
+.group{color:#b6ff5e;margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.item{display:flex;gap:10px;padding:9px;border:1px solid #223628;border-radius:9px;margin:6px 0;align-items:flex-start}
+.item small{display:block;color:#9db3a2}.pts{margin-left:auto;font-family:ui-monospace,monospace;color:#ffd75e;white-space:nowrap}
+.chip{background:#2a2103;color:#ffd75e;border:1px solid #8a6d1a;border-radius:99px;padding:2px 9px;font-size:12px}
+.mono,pre{font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}pre{background:#080c09;padding:12px;border-radius:9px;overflow:auto}
+footer{text-align:center;color:#7d927f;padding:22px;font-size:13px}

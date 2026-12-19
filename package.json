@@ -1,0 +1,11 @@
+{
+  "name": "deployproof-codestorm",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"import('./logic.js').then(m=>console.log('build ok, checklist pts',m.CHECKLIST.reduce((s,i)=>s+i.weight,0)))\"",
+    "start": "npx --yes serve . -l 4173",
+    "test": "node --test tests/logic.test.js"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
